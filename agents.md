@@ -19,23 +19,24 @@
   - Body: Inter (Modern Sans-serif).
 - **Key Assets:** A complex, non-minimalist band logo (focal point).
 
-## Technical Stack
+## Strategic SEO & Marketing (Critical)
 
-- **Framework:** Next.js 15 (App Router), TypeScript, Tailwind CSS.
-- **CMS:** Sanity.io (for Shows, About, Socials).
-- **Animations:** Framer Motion (heavy/viscous feel).
-- **Components:** Aceternity UI (specifically Canvas Reveal for smoke, Lamp for spotlights).
-- **Strategy:** Mobile First, Single Page MVP, followed by a phased transition to multi-page routes.
+1. **Semantic HTML:** Use proper tags (`<main>`, `<section>`, `<article>`, `<h1>`-`<h6>`) for accessibility and SEO.
+2. **JSON-LD (Structured Data):** Implement Schema.org for `MusicGroup` (Band), `Event` (Tour dates), and `Product` (Shop).
+3. **Metadata API:** Use Next.js Metadata API for dynamic titles, descriptions, and Open Graph images.
+4. **Lead Capture:** Design for seamless Newsletter subscription (Resend API) and Fourthwall integration.
+5. **Performance:** Aim for 90+ Lighthouse scores. Use the React Compiler for automatic memoization.
 
-## Core Feature: The Logo Morph
+## Technical Stack & Features
 
-- The Hero features a large central logo.
-- Upon scroll or navigation, the logo must shrink and animate (LayoutID) to the top corner, serving as a "Home" button.
-- In Desktop, it sits centered in the nav: [About] [Music] [Shows] (LOGO) [Shop] [Contact] [Newsletter].
+- **Framework:** Next.js 15 (App Router), TypeScript Strict, pnpm.
+- **Animations:** Framer Motion. Transitions must feel "heavy/viscous" but fluid.
+- **Core UX:** The "Logo Morph" using Layout Projection (`layoutId`). The logo travels from Hero to Nav.
+- **Components:** Aceternity UI (Canvas Reveal, Lamp Effect).
 
 ## Development Standards
 
+- **Component Isolation:** UI atoms in `src/components/ui`, layout in `src/components/layout`, complex modules in `src/components/modules`.
 - **Standard:** Conventional Commits (English).
 - **Documentation:** README with Architecture Decision Records (ADR).
-- **SEO:** Metadata API, JSON-LD (MusicGroup, Events).
 - **Testing:** Strategic TDD for data logic (Vitest).
