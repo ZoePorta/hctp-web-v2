@@ -1,0 +1,56 @@
+# Here Comes The Pain Official Website
+
+A high-end, cinematic web experience for a Groove Metal band. Built with a **"Dark Minimalist / Gentleman's Club"** aesthetic, focusing on performance, visceral animations, and conversion.
+
+## 🏛 Architecture & Vision
+
+This project is developed by a Senior Full-Stack Engineer focusing on cutting-edge Frontend patterns. It balances the aggressive energy of Groove Metal with the sophisticated elegance of a premium lounge.
+
+### Tech Stack
+
+- **Framework:** Next.js 15 (App Router) with **React Compiler** enabled.
+- **Language:** TypeScript (Strict).
+- **Styling:** Tailwind CSS.
+- **Animations:** Framer Motion + Aceternity UI components.
+- **CMS:** Sanity.io (Headless) for content management.
+- **E-commerce:** Native integration via Fourthwall API.
+- **Package Manager:** pnpm.
+
+## 🚀 Phased Development Roadmap
+
+- [ ] **Phase 1 (MVP):** Single-page high-impact landing for music video premiere.
+- [ ] **Phase 2 (The Boutique):** Native shop integration and dynamic routing.
+- [ ] **Phase 3 (Full CMS):** Complete Sanity.io integration for tour dates and blog.
+
+## 🛠 Project Structure (Hybrid Modular)
+
+- `src/app`: Routes and server-side logic.
+- `src/components/ui`: Primitive, reusable UI components.
+- `src/components/layout`: Global navigation and structural wrappers.
+- `src/components/modules`: Complex business-logic components (Player, Shop Grid).
+- `src/styles`: Global themes and typography configurations.
+
+## 📜 Licenses & Intellectual Property
+
+### Software License
+
+The codebase of this project is licensed under the **MIT License**. Feel free to explore and use the architectural patterns.
+
+### Intellectual Property Disclaimer
+
+**All creative assets including, but not limited to:**
+
+- Band Logo and Branding.
+- Music and Audio recordings.
+- Photography and Video content.
+- Graphic Illustrations.
+
+Are the **exclusive property of [Band Name]**. No rights are granted for the use, reproduction, or distribution of these assets without explicit written consent from the band. This repository serves as a technical showcase, not a public asset library for the band's IP.
+
+---
+
+## 🏗 Development
+
+1. Clone the repo: `git clone ...`
+2. Install dependencies: `pnpm install`
+3. Run dev server: `pnpm dev`
