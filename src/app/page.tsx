@@ -1,7 +1,25 @@
+import type { Metadata } from "next";
+import { Logo } from "@/components/ui/Logo";
+
+export const metadata: Metadata = {
+  title: "Here Comes The Pain | Official Site",
+  description:
+    "Enter the Obsidian Lounge. Experience the visceral weight of Groove Metal. The official digital headquarters of Here Comes The Pain.",
+};
+
+/**
+ * Homepage - Server Component
+ *
+ * This component remains a Server Component to optimize the Largest Contentful Paint (LCP).
+ * By rendering the initial structural HTML on the server, we ensure the fastest possible
+ * First Paint before the client-side JavaScript takes over for the interactive Logo.
+ */
 export default function Home() {
   return (
-    <div className="flex min-h-screen w-full items-center justify-center text-foreground">
-      <h1 className="text-4xl font-bold tracking-widest">Under Construction</h1>
-    </div>
+    <main>
+      <section className="min-h-dvh flex items-center justify-center">
+        <Logo variant="hero" />
+      </section>
+    </main>
   );
 }
