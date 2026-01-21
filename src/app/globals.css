@@ -15,9 +15,9 @@
   --color-accent: rgb(var(--accent));
   --color-accent-bright: rgb(var(--accent-bright));
 
-  --font-heading: var(--font-cinzel);
-  --font-ui: var(--font-nova-cut);
-  --font-body: var(--font-inter);
+  --font-heading: var(--font-heading);
+  --font-ui: var(--font-ui);
+  --font-body: var(--font-body);
 }
 
 @layer base {

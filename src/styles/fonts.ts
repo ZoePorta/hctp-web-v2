@@ -1,20 +1,20 @@
 import { Cinzel, Nova_Cut, Inter } from "next/font/google";
 
-export const cinzel = Cinzel({
+export const headingFont = Cinzel({
   subsets: ["latin"],
-  variable: "--font-cinzel",
+  variable: "--font-heading",
   display: "swap",
 });
 
-export const novaCut = Nova_Cut({
+export const uiFont = Nova_Cut({
   weight: "400",
   subsets: ["latin"],
-  variable: "--font-nova-cut",
+  variable: "--font-ui",
   display: "swap",
 });
 
-export const inter = Inter({
+export const bodyFont = Inter({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-body",
   display: "swap",
 });

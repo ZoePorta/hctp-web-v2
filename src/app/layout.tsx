@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { cinzel, novaCut, inter } from "@/styles/fonts";
+import { headingFont, uiFont, bodyFont } from "@/styles/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Here Comes The Pain",
   description: "Official Website",
 };
+
+import { Navbar } from "@/components/layout/Navbar";
 
 export default function RootLayout({
   children,
@@ -15,8 +17,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${cinzel.variable} ${novaCut.variable} ${inter.variable} font-sans antialiased`}
+        className={`${headingFont.variable} ${uiFont.variable} ${bodyFont.variable}`}
       >
+        <Navbar />
         {children}
       </body>
     </html>

@@ -1,0 +1,145 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import {
+  motion,
+  useScroll,
+  useMotionValueEvent,
+  AnimatePresence,
+  type Variants,
+} from "framer-motion";
+import { Logo } from "@/components/ui/Logo";
+import { cn } from "@/lib/utils";
+
+const menuVariants: Variants = {
+  closed: {
+    opacity: 0,
+    y: "-100%",
+    transition: {
+      duration: 0.5,
+      ease: [0.76, 0, 0.24, 1], // Bezier for "heavy/viscous" feel
+    },
+  },
+  open: {
+    opacity: 1,
+    y: "0%",
+    transition: {
+      duration: 0.5,
+      ease: [0.76, 0, 0.24, 1],
+      staggerChildren: 0.1,
+      delayChildren: 0.2,
+    },
+  },
+};
+
+const itemVariants: Variants = {
+  closed: { opacity: 0, y: 20 },
+  open: { opacity: 1, y: 0 },
+};
+
+const hamburgerLineVariants: Variants = {
+  closed: { rotate: 0, y: 0, opacity: 1 },
+  open: (custom: number) => ({
+    rotate: custom === 1 ? 45 : -45,
+    y: custom === 1 ? 6 : -6,
+    opacity: custom === 2 ? 0 : 1, // Middle line fades out
+  }),
+};
+
+const MENU_ITEMS = [
+  { href: "/tour", label: "Tour" },
+  { href: "/music", label: "Music" },
+  { href: "/merch", label: "Merch" },
+  { href: "/about", label: "About" },
+];
+
+export function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    if (latest > 50 && latest > previous) {
+      setIsScrolled(true);
+    } else if (latest < 50) {
+      setIsScrolled(false);
+    }
+  });
+
+  return (
+    <header
+      className={cn(
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+        isScrolled
+          ? "bg-background/90 backdrop-blur-md border-b border-white/5"
+          : "bg-linear-to-b from-black/80 to-transparent",
+      )}
+    >
+      <nav className="flex items-center justify-between px-6 py-4 w-full max-w-[1400px] mx-auto">
+        {/* Logo */}
+        <Logo variant="nav" />
+
+        {/* Hamburger Button */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="relative z-50 flex flex-col justify-between w-8 h-4 focus:outline-none"
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+        >
+          {/* Top Line */}
+          <motion.span
+            className="w-full h-[2px] bg-foreground block origin-center"
+            variants={hamburgerLineVariants}
+            animate={isOpen ? "open" : "closed"}
+            custom={1}
+          />
+          {/* Middle Line */}
+          <motion.span
+            className="w-full h-[2px] bg-foreground block"
+            variants={hamburgerLineVariants}
+            animate={isOpen ? "open" : "closed"}
+            custom={2}
+          />
+          {/* Bottom Line */}
+          <motion.span
+            className="w-full h-[2px] bg-foreground block origin-center"
+            variants={hamburgerLineVariants}
+            animate={isOpen ? "open" : "closed"}
+            custom={3}
+          />
+        </button>
+
+        {/* Overlay Menu */}
+        <AnimatePresence>
+          {isOpen && (
+            <motion.menu
+              initial="closed"
+              animate="open"
+              exit="closed"
+              variants={menuVariants}
+              className="fixed inset-0 bg-background flex flex-col items-center justify-center z-40 h-dvh w-screen"
+            >
+              {MENU_ITEMS.map((item) => (
+                <motion.li
+                  key={item.href}
+                  variants={itemVariants}
+                  className="list-none my-4 overflow-hidden"
+                >
+                  <Link
+                    href={item.href}
+                    className="font-ui text-4xl sm:text-6xl text-foreground uppercase tracking-widest hover:text-accent transition-colors block"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    {item.label}
+                  </Link>
+                </motion.li>
+              ))}
+            </motion.menu>
+          )}
+        </AnimatePresence>
+      </nav>
+    </header>
+  );
+}
