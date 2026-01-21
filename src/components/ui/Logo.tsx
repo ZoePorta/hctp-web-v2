@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion, type Transition } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 const MotionLink = motion.create(Link);
@@ -15,16 +15,25 @@ interface LogoProps {
 export function Logo({ variant = "nav", className }: LogoProps) {
   const isHero = variant === "hero";
 
+  const shouldReduceMotion = useReducedMotion();
+
+  const transition: Transition = shouldReduceMotion
+    ? { duration: 0 }
+    : {
+        type: "spring",
+        stiffness: 500,
+        damping: 30,
+      };
+
   return (
     <MotionLink
       href="/"
       layoutId="main-logo"
-      className={cn("relative flex items-center justify-center", className)}
-      transition={{
-        type: "spring",
-        stiffness: 500,
-        damping: 30,
-      }}
+      className={cn(
+        "relative flex items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        className,
+      )}
+      transition={transition}
       aria-label="Home"
     >
       <div

@@ -40,3 +40,10 @@
 - **Standard:** Conventional Commits (English).
 - **Documentation:** README with Architecture Decision Records (ADR).
 - **Testing:** Strategic TDD for data logic (Vitest).
+
+## Accessibility & Quality Standards
+
+- **Color Contrast:** Ensure all text and interactive elements have sufficient contrast against their backgrounds to meet WCAG AA contrast ratios.
+- **Keyboard Navigation:** All interactive elements (especially the Logo Link) must have clear and aesthetic `:focus-visible` states.
+- **Aria-Labels:** Mandatory use of descriptive labels on non-textual elements and state transitions.
+- **Reduced Motion:** Respect the system's `prefers-reduced-motion` preference in Framer Motion animations.
