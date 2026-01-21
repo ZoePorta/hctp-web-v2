@@ -1,8 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+
+const MotionLink = motion.create(Link);
 
 interface LogoProps {
   variant?: "hero" | "nav";
@@ -13,7 +16,8 @@ export function Logo({ variant = "nav", className }: LogoProps) {
   const isHero = variant === "hero";
 
   return (
-    <motion.div
+    <MotionLink
+      href="/"
       layoutId="main-logo"
       className={cn("relative flex items-center justify-center", className)}
       transition={{
@@ -21,6 +25,7 @@ export function Logo({ variant = "nav", className }: LogoProps) {
         stiffness: 500,
         damping: 30,
       }}
+      aria-label="Home"
     >
       <div
         className={cn(
@@ -32,10 +37,10 @@ export function Logo({ variant = "nav", className }: LogoProps) {
           src="/logo_optimized.svg"
           alt="Here Comes The Pain Logo"
           fill
-          className="object-contain" // Ensures aspect ratio is maintained
-          priority // Prioritize loading for LCP
+          className="object-contain"
+          priority
         />
       </div>
-    </motion.div>
+    </MotionLink>
   );
 }

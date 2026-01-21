@@ -1,7 +1,24 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, test } from "vitest";
-import type { ComponentProps } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { Logo } from "./Logo";
+
+// Mock next/link to avoid router context issues
+vi.mock("next/link", () => ({
+  default: ({
+    children,
+    href,
+    ...props
+  }: {
+    children: ReactNode;
+    href: string;
+    [key: string]: unknown;
+  }) => (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  ),
+}));
 
 // Mock framer-motion to avoid animation issues in tests
 vi.mock("framer-motion", async (importOriginal) => {
@@ -9,7 +26,26 @@ vi.mock("framer-motion", async (importOriginal) => {
   return {
     ...actual,
     motion: {
-      div: ({ children, className, ...props }: ComponentProps<"div">) => (
+      ...actual.motion,
+      create:
+        (
+          Component: ComponentType<{
+            children?: ReactNode;
+            [key: string]: unknown;
+          }>,
+        ) =>
+        (props: { children: ReactNode; [key: string]: unknown }) => (
+          <Component {...props} />
+        ),
+      div: ({
+        children,
+        className,
+        ...props
+      }: {
+        children: ReactNode;
+        className?: string; // Correct optionality
+        [key: string]: unknown;
+      }) => (
         <div className={className} {...props}>
           {children}
         </div>
