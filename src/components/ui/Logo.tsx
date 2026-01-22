@@ -37,7 +37,7 @@ export function Logo({ variant = "nav", className }: LogoProps) {
 
   // 2. VISUALS (The "Masked Box")
   const visualClasses = cn(
-    "relative flex items-center justify-center rounded-md bg-transparent",
+    "relative flex items-center justify-center rounded-md bg-transparent z-[60]",
     // Masking Logic (::before as flex child)
     "before:content-[''] before:block before:w-full before:h-full before:bg-foreground",
     "before:mask-[url(/logo.svg)] before:mask-contain before:mask-no-repeat before:mask-center",

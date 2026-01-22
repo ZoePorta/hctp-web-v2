@@ -18,16 +18,16 @@ export function HeroLogoWrapper() {
     },
   );
 
-  // Only render if NOT colliding (it moves to Navbar when colliding)
-  if (collisions["logo"]) {
-    return (
-      <div className="w-[80vmin] max-w-[700px] h-[80vmin] max-h-[700px] aspect-square" />
-    ); // Placeholder to maintain layout
-  }
-
+  // "Ghost Placeholder" strategy:
+  // The container (motion.div) is ALWAYS rendered and holds the ref.
+  // This allows useCollision to track its position even when the visible Logo is gone.
+  // The internal <Logo> is conditionally rendered based on collision state.
   return (
-    <motion.div ref={logoRef}>
-      <Logo variant="hero" />
+    <motion.div
+      ref={logoRef}
+      className="w-[80vmin] max-w-[700px] h-[80vmin] max-h-[700px] aspect-square flex items-center justify-center"
+    >
+      {!collisions["logo"] && <Logo variant="hero" />}
     </motion.div>
   );
 }

@@ -28,11 +28,13 @@ export function useCollision(
       // Check if rects intersect
       // This logic checks if one rectangle is to the left, right, above, or below the other
       // If none of these are true, they must be overlapping
+      // Check if rects intersect with a small threshold to prevent flickering
+      const threshold = 5; // px
       const isColliding = !(
-        activeRect.right < boundaryRect.left ||
-        activeRect.left > boundaryRect.right ||
-        activeRect.bottom < boundaryRect.top ||
-        activeRect.top > boundaryRect.bottom
+        activeRect.right < boundaryRect.left + threshold ||
+        activeRect.left > boundaryRect.right - threshold ||
+        activeRect.bottom < boundaryRect.top + threshold ||
+        activeRect.top > boundaryRect.bottom - threshold
       );
 
       if (isCollidingRef.current !== isColliding) {

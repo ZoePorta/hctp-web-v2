@@ -55,6 +55,7 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const { setHeaderRef, collisions } = useUI();
   const navbarRef = useRef<HTMLElement>(null);
+  const [isMenuMounted, setIsMenuMounted] = useState(false);
 
   useEffect(() => {
     if (navbarRef.current) {
@@ -62,11 +63,20 @@ export function Navbar() {
     }
   }, [setHeaderRef]);
 
+  const toggleOpen = () => {
+    const nextState = !isOpen;
+    setIsOpen(nextState);
+    if (nextState) {
+      setIsMenuMounted(true);
+    }
+  };
+
   return (
     <header
       ref={navbarRef}
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
+        "fixed top-0 left-0 right-0 transition-all duration-500",
+        isMenuMounted ? "z-100" : "z-50",
         isScrolled
           ? "bg-background/90 backdrop-blur-md"
           : "bg-linear-to-b from-black/80 to-transparent",
@@ -78,8 +88,8 @@ export function Navbar() {
 
         {/* Hamburger Button */}
         <button
-          onClick={() => setIsOpen(!isOpen)}
-          className="relative z-50 flex flex-col justify-between w-8 h-4 focus:outline-none ml-auto"
+          onClick={toggleOpen}
+          className="relative z-80 flex flex-col justify-between w-8 h-4 focus:outline-none ml-auto"
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
         >
@@ -107,14 +117,14 @@ export function Navbar() {
         </button>
 
         {/* Overlay Menu */}
-        <AnimatePresence>
+        <AnimatePresence onExitComplete={() => setIsMenuMounted(false)}>
           {isOpen && (
             <motion.menu
               initial="closed"
               animate="open"
               exit="closed"
               variants={menuVariants}
-              className="fixed inset-0 bg-background flex flex-col items-center justify-center z-40 h-dvh w-screen"
+              className="fixed inset-0 bg-background flex flex-col items-center justify-center z-70 h-dvh w-screen"
             >
               {MENU_ITEMS.map((item) => (
                 <motion.li
