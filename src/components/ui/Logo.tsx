@@ -54,6 +54,7 @@ export function Logo({ variant = "nav", className }: LogoProps) {
       layoutId="main-logo"
       className={cn(visualClasses, motionDimensions)}
       transition={transition}
+      animate={{ opacity: isHero ? 0.5 : 1 }}
     >
       {content}
     </motion.div>
