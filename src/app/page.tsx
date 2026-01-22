@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Logo } from "@/components/ui/Logo";
+import { HeroLogoWrapper } from "@/components/modules/HeroLogoWrapper";
 
 export const metadata: Metadata = {
   title: "Here Comes The Pain | Official Site",
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
-      <section className="min-h-dvh flex items-center justify-center">
-        <Logo variant="hero" />
+      <section id="hero" className="min-h-dvh flex items-center justify-center">
+        <HeroLogoWrapper />
       </section>
     </main>
   );

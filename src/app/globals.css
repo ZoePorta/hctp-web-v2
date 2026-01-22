@@ -31,6 +31,7 @@
     background-repeat: repeat, no-repeat;
     background-size: 128px, cover;
     background-blend-mode: overlay, normal;
+    height: 150vh; /* Testing scroll */
   }
 
   /* Custom Scrollbar */

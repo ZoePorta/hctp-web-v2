@@ -1,16 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import {
-  motion,
-  useScroll,
-  useMotionValueEvent,
-  AnimatePresence,
-  type Variants,
-} from "framer-motion";
+import { motion, AnimatePresence, type Variants } from "framer-motion";
+import { useScroll } from "@/hooks/use-scroll";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
+import { useUI } from "@/context/UIContext";
 
 const menuVariants: Variants = {
   closed: {
@@ -55,36 +51,35 @@ const MENU_ITEMS = [
 ];
 
 export function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false);
+  const isScrolled = useScroll(50);
   const [isOpen, setIsOpen] = useState(false);
-  const { scrollY } = useScroll();
+  const { setHeaderRef, collisions } = useUI();
+  const navbarRef = useRef<HTMLElement>(null);
 
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() ?? 0;
-    if (latest > 50 && latest > previous) {
-      setIsScrolled(true);
-    } else if (latest < 50) {
-      setIsScrolled(false);
+  useEffect(() => {
+    if (navbarRef.current) {
+      setHeaderRef(navbarRef as React.RefObject<HTMLElement>);
     }
-  });
+  }, [setHeaderRef]);
 
   return (
     <header
+      ref={navbarRef}
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
         isScrolled
-          ? "bg-background/90 backdrop-blur-md border-b border-white/5"
+          ? "bg-background/90 backdrop-blur-md"
           : "bg-linear-to-b from-black/80 to-transparent",
       )}
     >
-      <nav className="flex items-center justify-between px-6 py-4 w-full max-w-[1400px] mx-auto">
+      <nav className="flex items-center justify-between px-6 py-4 w-full max-w-[1400px] mx-auto h-20">
         {/* Logo */}
-        <Logo variant="nav" />
+        {collisions["logo"] && <Logo variant="nav" />}
 
         {/* Hamburger Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="relative z-50 flex flex-col justify-between w-8 h-4 focus:outline-none"
+          className="relative z-50 flex flex-col justify-between w-8 h-4 focus:outline-none ml-auto"
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
         >

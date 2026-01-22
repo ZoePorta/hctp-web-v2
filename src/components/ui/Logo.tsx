@@ -4,8 +4,6 @@ import Link from "next/link";
 import { motion, useReducedMotion, type Transition } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-const MotionLink = motion.create(Link);
-
 interface LogoProps {
   variant?: "hero" | "nav";
   className?: string;
@@ -17,8 +15,6 @@ interface LogoProps {
  * Implements the "Logo Morph" core UX:
  * - Uses `layoutId` for shared element transitions between Hero and Nav states.
  * - Uses `::before` pseudo-element with CSS Masking for performant, dynamic coloring.
- * - Applies specific padding (p-6/p-2) to compensate for the SVG's "tight crop",
- *   ensuring the logo breathes and doesn't touch container edges.
  */
 export function Logo({ variant = "nav", className }: LogoProps) {
   const isHero = variant === "hero";
@@ -28,49 +24,57 @@ export function Logo({ variant = "nav", className }: LogoProps) {
     ? { duration: 0 }
     : {
         type: "spring",
-        stiffness: 500,
-        damping: 30,
+        stiffness: 150,
+        damping: 25,
       };
 
-  const sharedClasses = cn(
-    "relative flex items-center justify-center outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md",
-    // Layout & Dimensions
-    // 80vmin ensures the logo always occupies 80% of the shortest screen side (height or width),
-    // preventing it from being cut off on horizontal mobiles while maintaining presence.
-    isHero
-      ? "w-[80vmin] max-w-[700px] h-[80vmin] max-h-[700px] aspect-square p-6"
-      : "w-12 h-12 p-2",
+  // 1. DIMENSIONS
+  // Hero: 80% viewport, capped at 700px.
+  // Nav: 100% of parent height (container), square aspect.
+  const motionDimensions = isHero
+    ? "w-[80vmin] max-w-[700px] h-[80vmin] max-h-[700px] aspect-square"
+    : "w-full h-full"; // Inside Link
+
+  // 2. VISUALS (The "Masked Box")
+  const visualClasses = cn(
+    "relative flex items-center justify-center rounded-md bg-transparent",
     // Masking Logic (::before as flex child)
     "before:content-[''] before:block before:w-full before:h-full before:bg-foreground",
     "before:mask-[url(/logo.svg)] before:mask-contain before:mask-no-repeat before:mask-center",
-    className,
+    isHero ? className : "", // Allow external overrides only on Hero for now, or careful merge
   );
 
   const content = (
     <span className="sr-only">Here Comes The Pain - Official Logo</span>
   );
 
-  if (isHero) {
-    return (
-      <motion.div
-        layoutId="main-logo"
-        className={sharedClasses}
-        transition={transition}
-      >
-        {content}
-      </motion.div>
-    );
-  }
-
-  return (
-    <MotionLink
-      href="/"
+  // 3. THE MORPHING ELEMENT (Always a motion.div)
+  const motionElement = (
+    <motion.div
       layoutId="main-logo"
-      className={sharedClasses}
+      className={cn(visualClasses, motionDimensions)}
       transition={transition}
-      aria-label="Volver al inicio"
     >
       {content}
-    </MotionLink>
+    </motion.div>
+  );
+
+  if (isHero) {
+    return motionElement;
+  }
+
+  // 4. NAVIGATION WRAPPER (Link)
+  return (
+    <Link
+      href="/"
+      className={cn(
+        "block h-full w-auto aspect-square", // Container Size logic for Nav
+        "outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md",
+        className, // Pass external classes to the Link in nav mode
+      )}
+      aria-label="Volver al inicio"
+    >
+      {motionElement}
+    </Link>
   );
 }
