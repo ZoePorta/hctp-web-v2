@@ -32,7 +32,7 @@ export function Logo({ variant = "nav", className }: LogoProps) {
   // Hero: 80% viewport, capped at 700px.
   // Nav: 100% of parent height (container), square aspect.
   const motionDimensions = isHero
-    ? "w-[80vmin] max-w-[700px] h-[80vmin] max-h-[700px] aspect-square"
+    ? "w-[min(80vmin,calc(100dvh-var(--header-height)*2))] h-[min(80vmin,calc(100dvh-var(--header-height)*2))] aspect-square"
     : "w-full h-full"; // Inside Link
 
   // 2. VISUALS (The "Masked Box")

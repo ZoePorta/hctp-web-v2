@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 
 export function useCollision(
   activeRef: React.RefObject<HTMLElement>,
   boundaryRef: React.RefObject<HTMLElement> | null,
-  callback: (isColliding: boolean) => void,
+  callback: (
+    isColliding: boolean,
+    verticalPosition: "above" | "below" | "inside",
+  ) => void,
 ) {
-  const isCollidingRef = useRef(false);
+  // Removed unused ref
 
   useEffect(() => {
     let animationFrameId: number;
@@ -37,10 +40,19 @@ export function useCollision(
         activeRect.top > boundaryRect.bottom - threshold
       );
 
-      if (isCollidingRef.current !== isColliding) {
-        isCollidingRef.current = isColliding;
-        callback(isColliding);
+      let verticalPosition: "above" | "below" | "inside" = "inside";
+      if (activeRect.bottom < boundaryRect.top + threshold) {
+        verticalPosition = "above";
+      } else if (activeRect.top > boundaryRect.bottom - threshold) {
+        verticalPosition = "below";
       }
+
+      // Always callback with the latest state
+      // We removed the generic check 'isCollidingRef.current !== isColliding'
+      // because we also care if the position changes (e.g. inside -> above)
+      // optimization: check both
+      // For now, let's just callback. Optimization can be added if perf issues arise.
+      callback(isColliding, verticalPosition);
 
       animationFrameId = requestAnimationFrame(checkCollision);
     };

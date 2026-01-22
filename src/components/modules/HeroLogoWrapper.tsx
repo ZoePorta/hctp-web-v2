@@ -13,8 +13,11 @@ export function HeroLogoWrapper() {
   useCollision(
     logoRef as React.RefObject<HTMLElement>,
     headerRef,
-    (isColliding) => {
-      setCollision("logo", isColliding);
+    (isColliding, position) => {
+      // If colliding OR we have scrolled past it (it's above), treat as "collided"
+      // to keep the Navbar logo visible.
+      const shouldShowNavLogo = isColliding || position === "above";
+      setCollision("logo", shouldShowNavLogo);
     },
   );
 
@@ -25,7 +28,7 @@ export function HeroLogoWrapper() {
   return (
     <motion.div
       ref={logoRef}
-      className="w-[80vmin] max-w-[700px] h-[80vmin] max-h-[700px] aspect-square flex items-center justify-center"
+      className="pointer-events-none w-[min(80vmin,calc(100dvh-var(--header-height)*2))] h-[min(80vmin,calc(100dvh-var(--header-height)*2))] aspect-square flex items-center justify-center"
     >
       {!collisions["logo"] && <Logo variant="hero" />}
     </motion.div>

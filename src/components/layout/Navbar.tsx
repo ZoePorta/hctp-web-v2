@@ -82,7 +82,7 @@ export function Navbar() {
           : "bg-linear-to-b from-black/80 to-transparent",
       )}
     >
-      <nav className="flex items-center justify-between px-6 py-4 w-full max-w-[1400px] mx-auto h-20">
+      <nav className="flex items-center justify-between px-6 py-4 w-full max-w-[1400px] mx-auto h-(--header-height)">
         {/* Logo */}
         {collisions["logo"] && <Logo variant="nav" />}
 

@@ -7,6 +7,8 @@
 
   --accent: 139 0 0;
   --accent-bright: 175 0 0;
+
+  --header-height: 5rem;
 }
 
 @theme {
@@ -31,7 +33,7 @@
     background-repeat: repeat, no-repeat;
     background-size: 128px, cover;
     background-blend-mode: overlay, normal;
-    height: 150vh; /* Testing scroll */
+    height: 300vh; /* Testing scroll */
   }
 
   /* Custom Scrollbar */
