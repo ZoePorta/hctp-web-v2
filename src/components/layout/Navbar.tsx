@@ -11,7 +11,7 @@ import { useUI } from "@/context/UIContext";
 const menuVariants: Variants = {
   closed: {
     opacity: 0,
-    y: "-100%",
+    scale: 1.1,
     transition: {
       duration: 0.5,
       ease: [0.76, 0, 0.24, 1], // Bezier for "heavy/viscous" feel
@@ -19,9 +19,9 @@ const menuVariants: Variants = {
   },
   open: {
     opacity: 1,
-    y: "0%",
+    scale: 1,
     transition: {
-      duration: 0.5,
+      duration: 0.4,
       ease: [0.76, 0, 0.24, 1],
       staggerChildren: 0.1,
       delayChildren: 0.2,
@@ -31,7 +31,11 @@ const menuVariants: Variants = {
 
 const itemVariants: Variants = {
   closed: { opacity: 0, y: 20 },
-  open: { opacity: 1, y: 0 },
+  open: {
+    opacity: 1,
+    y: 0,
+    transition: { type: "spring", stiffness: 300, damping: 24 },
+  },
 };
 
 const hamburgerLineVariants: Variants = {
@@ -124,17 +128,17 @@ export function Navbar() {
               animate="open"
               exit="closed"
               variants={menuVariants}
-              className="fixed inset-0 bg-background flex flex-col items-center justify-center z-70 h-dvh w-screen"
+              className="fixed inset-0 bg-background/80 backdrop-blur-xl flex flex-col items-center justify-center z-70 h-dvh w-screen m-0 p-0"
             >
               {MENU_ITEMS.map((item) => (
                 <motion.li
                   key={item.href}
                   variants={itemVariants}
-                  className="list-none my-4 overflow-hidden"
+                  className="list-none my-2 overflow-hidden"
                 >
                   <Link
                     href={item.href}
-                    className="font-ui text-4xl sm:text-6xl text-foreground uppercase tracking-widest hover:text-accent transition-colors block"
+                    className="font-ui text-5xl md:text-7xl text-foreground uppercase tracking-tighter hover:text-accent transition-colors block"
                     onClick={() => setIsOpen(false)}
                   >
                     {item.label}
