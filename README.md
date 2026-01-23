@@ -54,3 +54,13 @@ Are the **exclusive property of [Band Name]**. No rights are granted for the use
 1. Clone the repo: `git clone ...`
 2. Install dependencies: `pnpm install`
 3. Run dev server: `pnpm dev`
+
+## 🧠 Architecture Decision Records
+
+We use ADRs to document significant architectural decisions.
+
+- [0000-tech-stack](docs/adr/0000-tech-stack.md)
+- [0001-logo-morphing-collision](docs/adr/0001-logo-morphing-collision.md)
+- [0002-mobile-interaction-logic](docs/adr/0002-mobile-interaction-logic.md)
+- [0003-local-video-hosting](docs/adr/0003-local-video-hosting.md)
+- [0004-content-management-strategy](docs/adr/0004-content-management-strategy.md)
