@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { HeroLogoWrapper } from "@/components/modules/HeroLogoWrapper";
 import { HeroVideo } from "@/components/modules/HeroVideo";
+import { MusicSection } from "@/components/modules/MusicSection";
 
 export const metadata: Metadata = {
   title: "Here Comes The Pain | Official Site",
@@ -25,6 +26,8 @@ export default function Home() {
         <HeroVideo src="/videos/Web.mp4" />
         <HeroLogoWrapper />
       </section>
+
+      <MusicSection />
     </main>
   );
 }
