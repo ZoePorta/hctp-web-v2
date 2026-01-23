@@ -76,17 +76,32 @@ export function Navbar() {
   };
 
   return (
-    <header
+    <motion.header
       ref={navbarRef}
+      initial={false}
       className={cn(
-        "fixed top-0 left-0 right-0 transition-all duration-500",
-        isMenuMounted ? "z-100" : "z-50",
-        isScrolled
-          ? "bg-background/90 backdrop-blur-md"
-          : "bg-linear-to-b from-black/80 to-transparent",
+        "fixed top-0 left-0 right-0 z-50",
+        isMenuMounted && "z-100",
       )}
     >
-      <nav className="flex items-center justify-between px-6 py-4 w-full max-w-[1400px] mx-auto h-(--header-height)">
+      {/* Background Layer with Gradient Blur */}
+      {/* RATIONALE: We use a separate node instead of a pseudo-element because masking 'backdrop-filter'
+          is notoriously flaky across browsers when using CSS variables and calc().
+          This separate layer ensures the mask applies cleanly to the backdrop-filter context. */}
+      <motion.div
+        className="absolute inset-0 z-0 backdrop-blur-md pointer-events-none"
+        initial={false}
+        animate={{
+          backgroundImage: isScrolled
+            ? "linear-gradient(rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.9) 75%, rgba(0, 0, 0, 0) 100%)"
+            : "linear-gradient(rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.8) 50%, rgba(0, 0, 0, 0) 100%)",
+          maskImage: isScrolled
+            ? "linear-gradient(to bottom, black 0%, black 75%, transparent 100%)"
+            : "linear-gradient(to bottom, black 0%, black 50%, transparent 100%)",
+        }}
+        transition={{ duration: 0.5, ease: "easeInOut" }}
+      />
+      <nav className="relative z-10 flex items-center justify-between px-6 pt-4 pb-8 w-full max-w-[1400px] mx-auto h-(--header-height)">
         {/* Logo */}
         {collisions["logo"] && <Logo variant="nav" />}
 
@@ -149,6 +164,6 @@ export function Navbar() {
           )}
         </AnimatePresence>
       </nav>
-    </header>
+    </motion.header>
   );
 }
