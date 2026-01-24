@@ -64,3 +64,4 @@ We use ADRs to document significant architectural decisions.
 - [0002-mobile-interaction-logic](docs/adr/0002-mobile-interaction-logic.md)
 - [0003-local-video-hosting](docs/adr/0003-local-video-hosting.md)
 - [0004-content-management-strategy](docs/adr/0004-content-management-strategy.md)
+- [0005-age-gate-and-ssr-strategy](docs/adr/0005-age-gate-and-ssr-strategy.md)

@@ -38,7 +38,7 @@
 
 - **Component Isolation:** UI atoms in `src/components/ui`, layout in `src/components/layout`, complex modules in `src/components/modules`.
 - **Standard:** Conventional Commits (English). **IMPORTANT:** For significant changes, provide a detailed commit body explaining the "Why" and "What", not just the "How". Single-line commits are reserved only for trivial updates.
-- **Documentation:** ADRs in dedicated files under /docs/adr/ with a summary index in README.md.
+- **Documentation:** ADRs in dedicated files under /docs/adr/ with a summary index in README.md. See `docs/adr/0005-age-gate-and-ssr-strategy.md` for specific implementation details on client-side gating.
 - **Testing:** Strategic TDD for data logic (Vitest).
 
 ## Accessibility & Quality Standards

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 
 import { Navbar } from "@/components/layout/Navbar";
 import { UIProvider } from "@/context/UIContext";
+import { AgeGate } from "@/components/ui/AgeGate";
 
 export default function RootLayout({
   children,
@@ -20,6 +21,7 @@ export default function RootLayout({
       <body
         className={`${headingFont.variable} ${uiFont.variable} ${bodyFont.variable}`}
       >
+        <AgeGate />
         <UIProvider>
           <Navbar />
           {children}
