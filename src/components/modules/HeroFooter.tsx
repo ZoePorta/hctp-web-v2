@@ -8,6 +8,7 @@ import {
   SiBandcamp,
 } from "react-icons/si";
 import { ChevronsDown } from "lucide-react";
+
 import socials from "@/data/socials.json";
 
 // Map string names from JSON to actual React components
@@ -21,9 +22,14 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 
 export function HeroFooter() {
   return (
-    <div className="flex flex-col items-center grow w-full pb-8">
+    <div className="fixed bottom-0 left-0 right-0 z-50 flex flex-col items-center pb-8 gap-4 pointer-events-none">
+      {/* Chevron Block */}
+      <div className="pointer-events-auto">
+        <ChevronsDown className="h-8 w-8 text-white opacity-50 animate-bounce" />
+      </div>
+
       {/* Social Block */}
-      <div className="flex gap-6 mt-8">
+      <div className="flex gap-6 pointer-events-auto">
         {socials.map((social) => {
           const IconComponent = iconMap[social.iconName];
           if (!IconComponent) return null;
@@ -41,11 +47,6 @@ export function HeroFooter() {
             </a>
           );
         })}
-      </div>
-
-      {/* Chevron Block */}
-      <div className="grow flex items-end justify-center">
-        <ChevronsDown className="h-8 w-8 text-white opacity-50 animate-bounce" />
       </div>
     </div>
   );
