@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion, type Transition } from "framer-motion";
 import { cn } from "@/lib/utils";
 
@@ -21,6 +22,7 @@ interface LogoProps {
 export function Logo({ variant = "nav", className }: LogoProps) {
   const isHero = variant === "hero";
   const shouldReduceMotion = useReducedMotion();
+  const pathname = usePathname();
 
   const transition: Transition = shouldReduceMotion
     ? { duration: 0 }
@@ -61,9 +63,17 @@ export function Logo({ variant = "nav", className }: LogoProps) {
   }
 
   // 4. NAVIGATION WRAPPER (Link)
+  const handleLogoClick = (e: React.MouseEvent) => {
+    if (pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <Link
       href="/"
+      onClick={handleLogoClick}
       className={cn(
         "block h-full w-auto aspect-square", // Container Size logic for Nav
         "outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md",
