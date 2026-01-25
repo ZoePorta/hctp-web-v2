@@ -1,0 +1,28 @@
+[
+  {
+    "name": "Instagram",
+    "url": "https://www.instagram.com/hctp.band/",
+    "iconName": "SiInstagram",
+    "_note": "TODO: Sincronizar la opacidad de estos iconos con el acabado del logo en la Fase de Estética"
+  },
+  {
+    "name": "Spotify",
+    "url": "https://spotify.com",
+    "iconName": "SiSpotify"
+  },
+  {
+    "name": "TikTok",
+    "url": "https://www.tiktok.com/@hctp.band?lang=es",
+    "iconName": "SiTiktok"
+  },
+  {
+    "name": "YouTube",
+    "url": "https://www.youtube.com/@HCTP_band",
+    "iconName": "SiYoutube"
+  },
+  {
+    "name": "Bandcamp",
+    "url": "https://hctp-official.bandcamp.com/",
+    "iconName": "SiBandcamp"
+  }
+]

@@ -30,6 +30,10 @@ This project is developed by a Senior Full-Stack Engineer focusing on cutting-ed
 - `src/components/modules`: Complex business-logic components (Player, Shop Grid).
 - `src/styles`: Global themes and typography configurations.
 
+## 💽 Data Structures
+
+- `src/data/socials.json`: Source of Truth for contact/social links.
+
 ## 📜 Licenses & Intellectual Property
 
 ### Software License

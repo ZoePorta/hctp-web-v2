@@ -13,7 +13,11 @@ We will adopt a phased approach to content management:
 
 **Phase 1 (MVP):** Maintain `JSON` files as the source of truth to accelerate the initial deployment and ensure zero runtime dependencies. The data structure should mirror the schema required by a future CMS.
 
+- **Iconography:** We utilize `react-icons` (Simple Icons) with a strict monochrome white (`color-foreground`) strategy. This overrides official brand colors to preserve the "Dark Minimalist" aesthetic and visual coherence with the primary logo.
+
 **Phase 2 (Scalability):** Implement a **Headless CMS** (Sanity.io or Strapi) to grant the band full autonomy over content updates. The frontend components are already designed to be "data-agnostic," meaning they will switch from importing local JSON to fetching from a CMS API without structural changes.
+
+> **Note:** For the MVP, social media links will be managed via local JSON (`src/data/socials.json`) to minimize load latency in the Hero section. Integration with Sanity is reserved for heavy dynamic content like CDN video.
 
 ## Consequences
 
