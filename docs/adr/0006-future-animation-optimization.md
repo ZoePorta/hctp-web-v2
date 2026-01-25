@@ -30,3 +30,7 @@ The goal is to ensure that any position or geometry calculation critical for the
 ### Negative
 
 - **Blocking**: `useLayoutEffect` blocks visual painting until its execution completes. Care must be taken not to perform excessively expensive calculations within this hook to avoid affecting TBT (Total Blocking Time).
+
+## Conclusion
+
+The current scroll hook architecture meets the fluidity objectives for the MVP.

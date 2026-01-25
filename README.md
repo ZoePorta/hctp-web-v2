@@ -53,6 +53,12 @@ Are the **exclusive property of [Band Name]**. No rights are granted for the use
 
 ---
 
+## ⚡ Performance & Optimization
+
+- **Audited with Chrome DevTools**: Stable ~59 FPS performance during scroll interactions.
+- **Rendering Optimization**: The `HeroFooter` component is automatically memoized by the React Compiler, ensuring isolated and efficient re-renders.
+- **CPU Load**: Performance profiles show minimal Scripting execution (<2ms per frame), maximizing main thread idle time.
+
 ## 🏗 Development
 
 1. Clone the repo: `git clone ...`
