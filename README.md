@@ -18,8 +18,8 @@ This project is developed by a Senior Full-Stack Engineer focusing on cutting-ed
 
 ## 🚀 Phased Development Roadmap
 
-- [ ] **Phase 1 (MVP):** Single-page high-impact landing for music video premiere.
-- [ ] **Phase 2 (The Boutique):** Native shop integration and dynamic routing.
+- [ ] **Phase 1 (MVP):** Socials, Video Optimization, Age Gate.
+- [ ] **Phase 2 (Polish):** Curtain Effect on Hero, Glitch Animations, Load Optimization.
 - [ ] **Phase 3 (Full CMS):** Complete Sanity.io integration for tour dates and blog.
 
 ## 🛠 Project Structure (Hybrid Modular)
@@ -65,3 +65,4 @@ We use ADRs to document significant architectural decisions.
 - [0003-local-video-hosting](docs/adr/0003-local-video-hosting.md)
 - [0004-content-management-strategy](docs/adr/0004-content-management-strategy.md)
 - [0005-age-gate-and-ssr-strategy](docs/adr/0005-age-gate-and-ssr-strategy.md)
+- [0006-future-animation-optimization](docs/adr/0006-future-animation-optimization.md)

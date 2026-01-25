@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { HeroLogoWrapper } from "@/components/modules/HeroLogoWrapper";
-import { HeroVideo } from "@/components/modules/HeroVideo";
+import { Hero } from "@/components/modules/Hero";
 import { MusicSection } from "@/components/modules/MusicSection";
 
 export const metadata: Metadata = {
@@ -19,13 +18,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <main>
-      <section
-        id="hero"
-        className="relative min-h-dvh flex items-center justify-center overflow-hidden"
-      >
-        <HeroVideo src="/videos/Web.mp4" />
-        <HeroLogoWrapper />
-      </section>
+      <Hero />
 
       <MusicSection />
     </main>

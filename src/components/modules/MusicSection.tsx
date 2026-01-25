@@ -19,6 +19,7 @@ export function MusicSection() {
         </header>
 
         {/* Video Container */}
+        {/* TODO: Implement glitch effect on Play button */}
         <div className="w-full aspect-video rounded-sm border border-white/10 overflow-hidden shadow-2xl shadow-black/50 bg-neutral-900">
           <LocalVideo src={videoSrc} posterSrc={coverImageSrc} title={title} />
         </div>

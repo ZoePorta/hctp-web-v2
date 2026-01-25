@@ -1,7 +1,7 @@
 # 0001. Logo Morphing & Collision Logic
 
 Date: 2026-01-22
-Status: Accepted
+Status: Superceded by [ADR-0006](0006-future-animation-optimization.md)
 
 ## Context
 
