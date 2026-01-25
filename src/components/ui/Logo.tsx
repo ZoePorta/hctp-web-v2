@@ -27,11 +27,9 @@ export function Logo({ variant = "nav", className }: LogoProps) {
     : HCTP_SPRINGS.heavy;
 
   // 1. DIMENSIONS
-  // Hero: 80% viewport, capped at 700px.
-  // Nav: 100% of parent height (container), square aspect.
-  const motionDimensions = isHero
-    ? "w-[min(80vmin,calc(100dvh-var(--header-height)*2))] h-[min(80vmin,calc(100dvh-var(--header-height)*2))] aspect-square"
-    : "w-full h-full"; // Inside Link
+  // The parent container (HeroLogoWrapper or Navbar) controls the absolute size.
+  // The Logo component simply fills the available space to maintain the aspect ratio defined by the parent.
+  const motionDimensions = "w-full h-full";
 
   // 2. VISUALS (The "Masked Box")
   const visualClasses = cn(

@@ -28,7 +28,7 @@ export function HeroLogoWrapper() {
   return (
     <motion.div
       ref={logoRef}
-      className="pointer-events-none w-[min(80vmin,calc(100dvh-var(--header-height)*2))] h-[min(80vmin,calc(100dvh-var(--header-height)*2))] aspect-square flex items-center justify-center"
+      className="pointer-events-none w-[min(70vmin,calc(100dvh-var(--hero-exclusion-height)))] h-[min(70vmin,calc(100dvh-var(--hero-exclusion-height)))] aspect-square flex items-center justify-center"
     >
       {!collisions["logo"] && <Logo variant="hero" />}
     </motion.div>

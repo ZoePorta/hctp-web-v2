@@ -9,6 +9,10 @@
   --accent-bright: 175 0 0;
 
   --header-height: 5rem;
+  --footer-height: 8rem; /* approx 128px - enough for social + chevron */
+  --hero-exclusion-height: calc(
+    var(--header-height) + var(--footer-height) + 4rem
+  ); /* Header + Footer + Spacing */
 }
 
 @theme {
