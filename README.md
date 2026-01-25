@@ -66,3 +66,4 @@ We use ADRs to document significant architectural decisions.
 - [0004-content-management-strategy](docs/adr/0004-content-management-strategy.md)
 - [0005-age-gate-and-ssr-strategy](docs/adr/0005-age-gate-and-ssr-strategy.md)
 - [0006-future-animation-optimization](docs/adr/0006-future-animation-optimization.md)
+- [0007-standardizing-animation-physics](docs/adr/0007-standardizing-animation-physics.md)

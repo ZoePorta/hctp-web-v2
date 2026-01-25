@@ -4,6 +4,8 @@ import Link from "next/link";
 import { motion, useReducedMotion, type Transition } from "framer-motion";
 import { cn } from "@/lib/utils";
 
+import { HCTP_SPRINGS } from "@/styles/animations";
+
 interface LogoProps {
   variant?: "hero" | "nav";
   className?: string;
@@ -22,11 +24,7 @@ export function Logo({ variant = "nav", className }: LogoProps) {
 
   const transition: Transition = shouldReduceMotion
     ? { duration: 0 }
-    : {
-        type: "spring",
-        stiffness: 150,
-        damping: 25,
-      };
+    : HCTP_SPRINGS.heavy;
 
   // 1. DIMENSIONS
   // Hero: 80% viewport, capped at 700px.
