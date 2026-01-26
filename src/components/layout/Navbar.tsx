@@ -73,6 +73,30 @@ export function Navbar() {
     }
   };
 
+  /**
+   * RATIONALE: Custom Scroll Handler
+   *
+   * Next.js and browsers natively ignore hash links if the URL already contains the hash.
+   * (e.g., clicking "#tour" when already at "/#tour" does nothing).
+   *
+   * We manually intercept the click to:
+   * 1. Force a smooth scroll to the target element.
+   * 2. Ensure the menu closes (`setIsOpen(false)`).
+   * 3. Update the history stack without a page reload.
+   */
+  const handleScrollToSection = (e: React.MouseEvent, href: string) => {
+    if (href.startsWith("/#")) {
+      const id = href.replace("/#", "");
+      const element = document.getElementById(id);
+      if (element) {
+        e.preventDefault();
+        setIsOpen(false); // Close mobile menu if open
+        element.scrollIntoView({ behavior: "smooth" });
+        window.history.pushState(null, "", href);
+      }
+    }
+  };
+
   return (
     <motion.header
       ref={navbarRef}
@@ -83,9 +107,6 @@ export function Navbar() {
       )}
     >
       {/* Background Layer with Gradient Blur */}
-      {/* RATIONALE: We use a separate node instead of a pseudo-element because masking 'backdrop-filter'
-          is notoriously flaky across browsers when using CSS variables and calc().
-          This separate layer ensures the mask applies cleanly to the backdrop-filter context. */}
       <motion.div
         className="absolute inset-0 z-0 backdrop-blur-md pointer-events-none"
         initial={false}
@@ -99,32 +120,54 @@ export function Navbar() {
         }}
         transition={{ duration: 0.5, ease: "easeInOut" }}
       />
-      <nav className="relative z-10 flex items-center justify-between px-6 pt-4 pb-8 w-full max-w-[1400px] mx-auto h-(--header-height)">
-        {/* Logo */}
-        {collisions["logo"] && <Logo variant="nav" />}
 
-        {/* Hamburger Button */}
+      <nav className="relative z-10 flex items-center justify-between px-6 pt-4 pb-8 w-full max-w-[1400px] mx-auto h-(--header-height)">
+        {/* Logo (Visible on both Mobile and Desktop when collision occurs) */}
+        {/* On Mobile: Flex item (Left) */}
+        {/* On Desktop: Flex item (Left) - As requested, keeping behavior identical */}
+        <div className="flex items-center justify-center w-12 h-12 z-20">
+          {collisions["logo"] && <Logo variant="nav" />}
+        </div>
+
+        {/* --- DESKTOP LINKS (Centered absolutely) --- */}
+        {/* Hidden on Mobile, Visible on Desktop */}
+        <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 gap-12 items-center pointer-events-auto">
+          <Link
+            href="/#music"
+            onClick={(e) => handleScrollToSection(e, "/#music")}
+            className="font-ui text-xl text-foreground uppercase tracking-widest hover:text-accent transition-colors"
+          >
+            Music
+          </Link>
+          <Link
+            href="/#tour"
+            onClick={(e) => handleScrollToSection(e, "/#tour")}
+            className="font-ui text-xl text-foreground uppercase tracking-widest hover:text-accent transition-colors"
+          >
+            Tour
+          </Link>
+        </div>
+
+        {/* --- MOBILE TOGGLE (Right) --- */}
+        {/* Hidden on Desktop */}
         <button
           onClick={toggleOpen}
-          className="relative z-80 flex flex-col justify-between w-8 h-4 focus:outline-none ml-auto"
+          className="md:hidden relative z-80 flex flex-col justify-between w-8 h-4 focus:outline-none ml-auto"
           aria-label={isOpen ? "Close menu" : "Open menu"}
           aria-expanded={isOpen}
         >
-          {/* Top Line */}
           <motion.span
             className="w-full h-[2px] bg-foreground block origin-center"
             variants={hamburgerLineVariants}
             animate={isOpen ? "open" : "closed"}
             custom={1}
           />
-          {/* Middle Line */}
           <motion.span
             className="w-full h-[2px] bg-foreground block"
             variants={hamburgerLineVariants}
             animate={isOpen ? "open" : "closed"}
             custom={2}
           />
-          {/* Bottom Line */}
           <motion.span
             className="w-full h-[2px] bg-foreground block origin-center"
             variants={hamburgerLineVariants}
@@ -133,7 +176,7 @@ export function Navbar() {
           />
         </button>
 
-        {/* Overlay Menu */}
+        {/* --- MOBILE OVERLAY MENU --- */}
         <AnimatePresence onExitComplete={() => setIsMenuMounted(false)}>
           {isOpen && (
             <motion.menu
@@ -141,7 +184,7 @@ export function Navbar() {
               animate="open"
               exit="closed"
               variants={menuVariants}
-              className="fixed inset-0 bg-background/80 backdrop-blur-xl flex flex-col items-center justify-center z-70 h-dvh w-screen m-0 p-0"
+              className="fixed inset-0 bg-background/80 backdrop-blur-xl flex flex-col items-center justify-center z-70 h-dvh w-screen m-0 p-0 md:hidden"
             >
               {MENU_ITEMS.map((item) => (
                 <motion.li
@@ -152,29 +195,7 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     className="font-ui text-5xl md:text-7xl text-foreground uppercase tracking-tighter hover:text-accent transition-colors block"
-                    /**
-                     * RATIONALE: Custom Scroll Handler
-                     *
-                     * Next.js and browsers natively ignore hash links if the URL already contains the hash.
-                     * (e.g., clicking "#tour" when already at "/#tour" does nothing).
-                     *
-                     * We manually intercept the click to:
-                     * 1. Force a smooth scroll to the target element.
-                     * 2. Ensure the menu closes (`setIsOpen(false)`).
-                     * 3. Update the history stack without a page reload.
-                     */
-                    onClick={(e) => {
-                      setIsOpen(false);
-                      if (item.href.startsWith("/#")) {
-                        const id = item.href.replace("/#", "");
-                        const element = document.getElementById(id);
-                        if (element) {
-                          e.preventDefault();
-                          element.scrollIntoView({ behavior: "smooth" });
-                          window.history.pushState(null, "", item.href);
-                        }
-                      }
-                    }}
+                    onClick={(e) => handleScrollToSection(e, item.href)}
                   >
                     {item.label}
                   </Link>
