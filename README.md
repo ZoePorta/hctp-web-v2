@@ -33,6 +33,19 @@ This project is developed by a Senior Full-Stack Engineer focusing on cutting-ed
 ## 💽 Data Structures
 
 - `src/data/socials.json`: Source of Truth for contact/social links.
+- `src/data/dates.json`: Mock API for Tour Dates (Bandsintown integration).
+
+### Tour Dates Data Contract
+
+The UI components expect the following flat schema (Adapter Pattern):
+
+- `id` (string): Unique identifier.
+- `date` (string): ISO 8601 or readable date string.
+- `venueName` (string): Name of the venue.
+- `city` (string): City name.
+- `country` (string): Country name.
+- `ticketsUrl` (string): Direct link to ticket purchase.
+- `isSoldOut` (boolean): Availability status.
 
 ## 📜 Licenses & Intellectual Property
 
@@ -77,3 +90,4 @@ We use ADRs to document significant architectural decisions.
 - [0005-age-gate-and-ssr-strategy](docs/adr/0005-age-gate-and-ssr-strategy.md)
 - [0006-future-animation-optimization](docs/adr/0006-future-animation-optimization.md)
 - [0007-standardizing-animation-physics](docs/adr/0007-standardizing-animation-physics.md)
+- [0008-dates-management-strategy](docs/adr/0008-dates-management-strategy.md)
