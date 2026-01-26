@@ -24,6 +24,7 @@ export function HeroVideo({
         muted
         loop
         playsInline
+        preload="auto"
         className="w-full h-full object-cover"
       >
         <source src={src} type="video/mp4" />

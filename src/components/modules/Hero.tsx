@@ -10,7 +10,8 @@ export function Hero() {
       id="hero"
       className="relative h-dvh flex flex-col items-center justify-center overflow-hidden"
     >
-      <HeroVideo src="/videos/Web.mp4" />
+      {/* TODO: En la Fase 3, evaluar el uso de Cloudinary Video Player SDK si se requieren transformaciones dinámicas o streaming adaptativo (HLS/DASH). */}
+      <HeroVideo src="https://res.cloudinary.com/dqybqjjof/video/upload/v1769449751/Web_u6wrlo.mp4" />
       <HeroLogoWrapper />
       <HeroFooter />
     </section>

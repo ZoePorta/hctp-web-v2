@@ -72,6 +72,18 @@ Are the **exclusive property of [Band Name]**. No rights are granted for the use
 - **Rendering Optimization**: The `HeroFooter` component is automatically memoized by the React Compiler, ensuring isolated and efficient re-renders.
 - **CPU Load**: Performance profiles show minimal Scripting execution (<2ms per frame), maximizing main thread idle time.
 
+## Media Assets
+
+### Optimized Video Delivery
+
+To optimize the Largest Contentful Paint (LCP) and reduce the initial bundle size, the main Hero video is hosted on **Cloudinary**.
+
+- **Asset**: `Web.mp4` -> `Web_u6wrlo.mp4`
+- **Host**: Cloudinary
+- **Attributes**: `autoPlay`, `muted`, `loop`, `playsInline`, `preload="auto"`
+
+This strategy ensures fast global delivery via CDN and keeps the repository size manageable.
+
 ## 🏗 Development
 
 1. Clone the repo: `git clone ...`
