@@ -72,7 +72,7 @@ export function HeroFooter() {
         Use HCTP_SPRINGS.heavy
       */}
       <motion.div
-        className="flex gap-6 pointer-events-auto"
+        className="flex gap-6 pointer-events-auto md:absolute md:right-8 md:bottom-8"
         initial={{ y: 0 }}
         animate={{ y: isHidden ? 200 : 0 }} // 200px should be enough to exit screen from bottom-8 (approx 32px + padding)
         transition={HCTP_SPRINGS.heavy}
