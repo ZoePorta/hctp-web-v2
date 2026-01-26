@@ -152,7 +152,29 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     className="font-ui text-5xl md:text-7xl text-foreground uppercase tracking-tighter hover:text-accent transition-colors block"
-                    onClick={() => setIsOpen(false)}
+                    /**
+                     * RATIONALE: Custom Scroll Handler
+                     *
+                     * Next.js and browsers natively ignore hash links if the URL already contains the hash.
+                     * (e.g., clicking "#tour" when already at "/#tour" does nothing).
+                     *
+                     * We manually intercept the click to:
+                     * 1. Force a smooth scroll to the target element.
+                     * 2. Ensure the menu closes (`setIsOpen(false)`).
+                     * 3. Update the history stack without a page reload.
+                     */
+                    onClick={(e) => {
+                      setIsOpen(false);
+                      if (item.href.startsWith("/#")) {
+                        const id = item.href.replace("/#", "");
+                        const element = document.getElementById(id);
+                        if (element) {
+                          e.preventDefault();
+                          element.scrollIntoView({ behavior: "smooth" });
+                          window.history.pushState(null, "", item.href);
+                        }
+                      }
+                    }}
                   >
                     {item.label}
                   </Link>
