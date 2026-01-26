@@ -48,10 +48,8 @@ const hamburgerLineVariants: Variants = {
 };
 
 const MENU_ITEMS = [
-  { href: "/tour", label: "Tour" },
-  { href: "/music", label: "Music" },
-  { href: "/merch", label: "Merch" },
-  { href: "/about", label: "About" },
+  { href: "/#music", label: "Music" },
+  { href: "/#tour", label: "Tour" },
 ];
 
 export function Navbar() {

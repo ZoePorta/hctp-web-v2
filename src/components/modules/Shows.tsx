@@ -2,7 +2,7 @@ import dates from "@/data/dates.json";
 
 export const Shows = () => {
   return (
-    <section className="w-full py-24">
+    <section id="tour" className="w-full py-24">
       <div className="container mx-auto px-4 max-w-5xl">
         <div className="flex flex-col gap-4 text-center items-center mb-16">
           <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl text-foreground uppercase tracking-wider">

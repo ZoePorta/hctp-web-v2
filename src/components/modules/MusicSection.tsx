@@ -5,7 +5,10 @@ export function MusicSection() {
   const { videoSrc, coverImageSrc, title, description } = musicData;
 
   return (
-    <section className="w-full bg-background flex justify-center py-24 px-6 border-b border-white/5">
+    <section
+      id="music"
+      className="w-full bg-background flex justify-center py-24 px-6 border-b border-white/5"
+    >
       <div className="w-full max-w-7xl flex flex-col gap-12">
         {/* Header */}
         <header className="flex flex-col gap-4 text-center items-center">
