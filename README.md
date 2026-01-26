@@ -27,7 +27,7 @@ This project is developed by a Senior Full-Stack Engineer focusing on cutting-ed
 - `src/app`: Routes and server-side logic.
 - `src/components/ui`: Primitive, reusable UI components.
 - `src/components/layout`: Global navigation and structural wrappers.
-- `src/components/modules`: Complex business-logic components (Player, Shop Grid).
+- `src/components/modules`: Complex business-logic components (Player, Shop Grid, Shows).
 - `src/styles`: Global themes and typography configurations.
 
 ## 💽 Data Structures

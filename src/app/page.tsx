@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/modules/Hero";
 import { MusicSection } from "@/components/modules/MusicSection";
+import { Shows } from "@/components/modules/Shows";
 
 export const metadata: Metadata = {
   title: "Here Comes The Pain | Official Site",
@@ -21,6 +22,8 @@ export default function Home() {
       <Hero />
 
       <MusicSection />
+
+      <Shows />
     </main>
   );
 }
