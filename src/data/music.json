@@ -1,6 +1,6 @@
 {
-  "videoSrc": "/videos/provisional.mp4",
-  "coverImageSrc": "/videos/poster.png",
+  "videoSrc": "https://www.youtube.com/watch?v=JNVk7TGY7jA",
+  "coverImageSrc": "https://res.cloudinary.com/dqybqjjof/image/upload/v1769452294/poster_qcykr9.png",
   "title": "Here Comes The Pain",
   "description": ""
 }

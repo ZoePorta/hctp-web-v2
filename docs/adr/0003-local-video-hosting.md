@@ -1,7 +1,8 @@
 # 0001. Local Video vs. Embeds
 
 Date: 2026-01-23
-Status: Accepted
+Status: Accepted (Partially Superseded)
+Superseded By: 0009 (regarding Music Section video hosting)
 
 ## Context
 
