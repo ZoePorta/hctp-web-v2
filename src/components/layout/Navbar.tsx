@@ -131,11 +131,21 @@ export function Navbar() {
 
         {/* --- DESKTOP LINKS (Centered absolutely) --- */}
         {/* Hidden on Mobile, Visible on Desktop */}
-        {/* --- DESKTOP LINKS (Centered absolutely) --- */}
-        {/* Hidden on Mobile, Visible on Desktop */}
-        <menu className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 gap-12 items-center pointer-events-auto m-0 p-0">
-          {MENU_ITEMS.map((item) => (
-            <li key={item.href} className="list-none">
+        {/* --- DESKTOP LINKS (Centered absolutely with Optical Alignment) --- */}
+        {/* We use a Grid with 2 equal columns. This ensures the "center line" of the grid (the gap) 
+            is always strictly in the center of the screen, regardless of text length. 
+            Left item aligns right (end), Right item aligns left (start). */}
+        <menu className="hidden md:grid grid-cols-2 gap-12 w-full max-w-[600px] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none m-0 p-0">
+          {MENU_ITEMS.map((item, index) => (
+            <li
+              key={item.href}
+              className={cn(
+                "list-none pointer-events-auto",
+                // First item (Music) pushes to the End (Right) of its column
+                // Second item (Tour) pushes to the Start (Left) of its column
+                index % 2 === 0 ? "justify-self-end" : "justify-self-start",
+              )}
+            >
               <Link
                 href={item.href}
                 onClick={(e) => handleScrollToSection(e, item.href)}
