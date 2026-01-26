@@ -131,22 +131,21 @@ export function Navbar() {
 
         {/* --- DESKTOP LINKS (Centered absolutely) --- */}
         {/* Hidden on Mobile, Visible on Desktop */}
-        <div className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 gap-12 items-center pointer-events-auto">
-          <Link
-            href="/#music"
-            onClick={(e) => handleScrollToSection(e, "/#music")}
-            className="font-ui text-xl text-foreground uppercase tracking-widest hover:text-accent transition-colors"
-          >
-            Music
-          </Link>
-          <Link
-            href="/#tour"
-            onClick={(e) => handleScrollToSection(e, "/#tour")}
-            className="font-ui text-xl text-foreground uppercase tracking-widest hover:text-accent transition-colors"
-          >
-            Tour
-          </Link>
-        </div>
+        {/* --- DESKTOP LINKS (Centered absolutely) --- */}
+        {/* Hidden on Mobile, Visible on Desktop */}
+        <menu className="hidden md:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 gap-12 items-center pointer-events-auto m-0 p-0">
+          {MENU_ITEMS.map((item) => (
+            <li key={item.href} className="list-none">
+              <Link
+                href={item.href}
+                onClick={(e) => handleScrollToSection(e, item.href)}
+                className="font-ui text-xl text-foreground uppercase tracking-widest hover:text-accent transition-colors block"
+              >
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </menu>
 
         {/* --- MOBILE TOGGLE (Right) --- */}
         {/* Hidden on Desktop */}
