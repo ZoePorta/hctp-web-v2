@@ -7,6 +7,7 @@ import { useScroll } from "@/hooks/use-scroll";
 import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 import { useUI } from "@/context/UIContext";
+import { HCTP_SPRINGS } from "@/styles/animations";
 
 const menuVariants: Variants = {
   closed: {
@@ -123,19 +124,23 @@ export function Navbar() {
 
       <nav className="relative z-10 flex items-center justify-between px-6 pt-4 pb-8 w-full max-w-[1400px] mx-auto h-(--header-height)">
         {/* Logo (Visible on both Mobile and Desktop when collision occurs) */}
-        {/* On Mobile: Flex item (Left) */}
-        {/* On Desktop: Flex item (Left) - As requested, keeping behavior identical */}
-        <div className="flex items-center justify-center w-12 h-12 z-20">
+        {/* Positioned absolutely: top-1/2 -translate-y-1/2.
+            Mobile: left-12 (aligned with 48px offset).
+            Desktop: left-1/2 (centered in the grid gap). */}
+        <div className="absolute top-1/2 left-12 md:left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-12 h-12 flex items-center justify-center">
           {collisions["logo"] && <Logo variant="nav" />}
         </div>
 
-        {/* --- DESKTOP LINKS (Centered absolutely) --- */}
-        {/* Hidden on Mobile, Visible on Desktop */}
         {/* --- DESKTOP LINKS (Centered absolutely with Optical Alignment) --- */}
         {/* We use a Grid with 2 equal columns. This ensures the "center line" of the grid (the gap) 
             is always strictly in the center of the screen, regardless of text length. 
             Left item aligns right (end), Right item aligns left (start). */}
-        <menu className="hidden md:grid grid-cols-2 gap-12 w-full max-w-[600px] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none m-0 p-0">
+        <motion.menu
+          className="hidden md:grid grid-cols-2 w-full max-w-[800px] absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none m-0 p-0"
+          initial={{ gap: "3rem" }}
+          animate={{ gap: collisions["logo"] ? "12rem" : "3rem" }}
+          transition={HCTP_SPRINGS.heavy}
+        >
           {MENU_ITEMS.map((item, index) => (
             <li
               key={item.href}
@@ -155,7 +160,7 @@ export function Navbar() {
               </Link>
             </li>
           ))}
-        </menu>
+        </motion.menu>
 
         {/* --- MOBILE TOGGLE (Right) --- */}
         {/* Hidden on Desktop */}
