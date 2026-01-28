@@ -90,6 +90,10 @@ This strategy ensures fast global delivery via CDN and keeps the repository size
 2. Install dependencies: `pnpm install`
 3. Run dev server: `pnpm dev`
 
+## 📑 Handover Documentation
+
+For a detailed overview of the project status, architecture, and pending tasks, please refer to the [HANDOVER.md](HANDOVER.md) file.
+
 ## ☁️ Deployment
 
 `node-linker=hoisted` is used in `.npmrc` to ensure pnpm compatibility with Next.js standalone mode on Netlify.
