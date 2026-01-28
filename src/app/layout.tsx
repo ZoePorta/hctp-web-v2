@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
 import { UIProvider } from "@/context/UIContext";
 import { AgeGate } from "@/components/ui/AgeGate";
 
@@ -27,6 +28,7 @@ export default function RootLayout({
         <UIProvider>
           <Navbar />
           {children}
+          <Footer />
         </UIProvider>
       </body>
     </html>
