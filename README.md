@@ -90,6 +90,10 @@ This strategy ensures fast global delivery via CDN and keeps the repository size
 2. Install dependencies: `pnpm install`
 3. Run dev server: `pnpm dev`
 
+## ☁️ Deployment
+
+`node-linker=hoisted` is used in `.npmrc` to ensure pnpm compatibility with Next.js standalone mode on Netlify.
+
 ## 🧠 Architecture Decision Records
 
 We use ADRs to document significant architectural decisions.
@@ -103,3 +107,6 @@ We use ADRs to document significant architectural decisions.
 - [0006-future-animation-optimization](docs/adr/0006-future-animation-optimization.md)
 - [0007-standardizing-animation-physics](docs/adr/0007-standardizing-animation-physics.md)
 - [0008-dates-management-strategy](docs/adr/0008-dates-management-strategy.md)
+- [0009-music-video-smart-redirect](docs/adr/0009-music-video-smart-redirect.md)
+- [0010-central-logo-positioning-strategy](docs/adr/0010-central-logo-positioning-strategy.md)
+- [0011-infrastructure-deployment-stability](docs/adr/0011-infrastructure-deployment-stability.md)

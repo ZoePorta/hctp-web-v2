@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "standalone", // Enable standalone output for optimized deployment
   reactCompiler: true,
   images: {
     remotePatterns: [
@@ -14,6 +14,10 @@ const nextConfig: NextConfig = {
         hostname: "res.cloudinary.com",
       },
     ],
+  },
+  // Ensure pnpm virtual store dependencies are traced correctly
+  outputFileTracingIncludes: {
+    "/**/*": ["./node_modules/**/*.pnpm/**/*"],
   },
 };
 
