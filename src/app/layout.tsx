@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { CookieConsent } from "@/components/ui/CookieConsent";
 import { headingFont, uiFont, bodyFont } from "@/styles/fonts";
 import "./globals.css";
 
@@ -21,6 +22,7 @@ export default function RootLayout({
       <body
         className={`${headingFont.variable} ${uiFont.variable} ${bodyFont.variable}`}
       >
+        <CookieConsent />
         <AgeGate />
         <UIProvider>
           <Navbar />
