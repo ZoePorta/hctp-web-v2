@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { headingFont, uiFont, bodyFont } from "@/styles/fonts";
 import "./globals.css";
 
@@ -21,6 +22,7 @@ export default function RootLayout({
       <body
         className={`${headingFont.variable} ${uiFont.variable} ${bodyFont.variable}`}
       >
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID! || ""} />
         <AgeGate />
         <UIProvider>
           <Navbar />
