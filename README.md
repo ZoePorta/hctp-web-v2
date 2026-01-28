@@ -18,7 +18,7 @@ This project is developed by a Senior Full-Stack Engineer focusing on cutting-ed
 
 ## 🚀 Phased Development Roadmap
 
-- [ ] **Phase 1 (MVP):** Socials, Video Optimization, Age Gate.
+- [x] **Phase 1 (MVP):** Socials, Video Optimization, Age Gate.
 - [ ] **Phase 2 (Polish):** Curtain Effect on Hero, Glitch Animations, Load Optimization.
 - [ ] **Phase 3 (Full CMS):** Complete Sanity.io integration for tour dates and blog.
 
