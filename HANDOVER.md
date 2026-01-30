@@ -2,7 +2,7 @@
 
 ## 1. Project Overview
 
-High-performance website for the band **Here Comes The Pain**, developed with a focus on interactive UX and technical robustness. The project is delivered in its "Core" functional phase, with deployment infrastructure and analytics fully operational.
+High-performance website for the band **Here Comes The Pain**, developed with a focus on interactive UX and technical robustness. The project is delivered in its "Core" functional phase, with deployment infrastructure and analytics fully operational. Crafted by [Zoecodes](https://zoecodes.me).
 
 ## 2. Tech Stack & Architecture
 
