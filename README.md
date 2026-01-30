@@ -114,3 +114,4 @@ We use ADRs to document significant architectural decisions.
 - [0009-music-video-smart-redirect](docs/adr/0009-music-video-smart-redirect.md)
 - [0010-central-logo-positioning-strategy](docs/adr/0010-central-logo-positioning-strategy.md)
 - [0011-infrastructure-deployment-stability](docs/adr/0011-infrastructure-deployment-stability.md)
+- [0012-adapter-pattern-and-clean-architecture](docs/adr/0012-adapter-pattern-and-clean-architecture.md)
