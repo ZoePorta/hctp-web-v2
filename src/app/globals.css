@@ -14,6 +14,8 @@
   --accent: 139 0 0;
   --accent-bright: 175 0 0;
 
+  --surface: 18 18 18; /* #121212 */
+
   --header-height: 5rem;
   --footer-height: 8rem; /* approx 128px - enough for social + chevron */
   --hero-exclusion-height: calc(
@@ -26,6 +28,7 @@
   --color-foreground: rgb(var(--foreground));
   --color-accent: rgb(var(--accent));
   --color-accent-bright: rgb(var(--accent-bright));
+  --color-surface: rgb(var(--surface));
 
   --font-heading: var(--font-heading);
   --font-ui: var(--font-ui);

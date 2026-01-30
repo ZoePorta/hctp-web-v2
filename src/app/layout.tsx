@@ -49,6 +49,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { UIProvider } from "@/context/UIContext";
 import { AgeGate } from "@/components/ui/AgeGate";
+import { JsonLd } from "@/components/ui/JsonLd";
 
 export default function RootLayout({
   children,
@@ -62,6 +63,7 @@ export default function RootLayout({
       >
         <CookieConsent />
         <AgeGate />
+        <JsonLd />
         <UIProvider>
           <Navbar />
           {children}
