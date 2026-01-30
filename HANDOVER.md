@@ -37,7 +37,13 @@ High-performance website for the band **Here Comes The Pain**, developed with a 
 - **Google Analytics 4:** Integrated via `@next/third-parties` for optimized script loading.
 - **Privacy:** Includes a cookie consent banner linked to the conditional loading of the tracking script.
 
-## 5. Pending Content & Missing Structure
+## 5. SEO & Social
+
+- **Metadata:** Open Graph and Twitter Cards are configured with the "Here Comes The Pain" branding.
+- **Base URL:** Set to `https://hctp.band` for canonical indexing.
+- **Authorship:** Zoecodes attribution included.
+
+## 6. Pending Content & Missing Structure
 
 Due to the current project pause, the following content areas are incomplete:
 
