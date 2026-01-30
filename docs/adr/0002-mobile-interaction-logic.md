@@ -5,7 +5,7 @@ Status: Accepted
 
 ## Context
 
-Groove Metal aesthetics often rely on dark, heavy textures that can feel static on mobile screens where "Hover" effects don't exist. We need the site to feel "alive" on touch devices without relying on desktop paradigms.
+Groove Core aesthetics often rely on dark, heavy textures that can feel static on mobile screens where "Hover" effects don't exist. We need the site to feel "alive" on touch devices without relying on desktop paradigms.
 
 ## Decision
 

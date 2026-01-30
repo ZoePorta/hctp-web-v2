@@ -38,7 +38,7 @@ export async function JsonLd() {
           "https://www.instagram.com/herecomesthepain",
           // Add other specific socials if available or hardcode them
         ],
-        genre: "Groove Metal",
+        genre: "Groove Core",
       },
       ...events,
     ],
