@@ -1,10 +1,10 @@
 # Here Comes The Pain Official Website
 
-A high-end, cinematic web experience for a Groove Metal band. Built with a **"Dark Minimalist / Gentleman's Club"** aesthetic, focusing on performance, visceral animations, and conversion.
+A high-end, cinematic web experience for a **Groove Core** band. Built with a **"Dark Minimalist / Gentleman's Club"** aesthetic, focusing on performance, visceral animations, and conversion.
 
 ## 🏛 Architecture & Vision
 
-This project is developed by a Senior Full-Stack Engineer focusing on cutting-edge Frontend patterns. It balances the aggressive energy of Groove Metal with the sophisticated elegance of a premium lounge.
+This project is developed by a Senior Full-Stack Engineer focusing on cutting-edge Frontend patterns. It balances the aggressive energy of **Groove Core** with the sophisticated elegance of a premium lounge.
 
 ### Tech Stack
 
@@ -114,3 +114,4 @@ We use ADRs to document significant architectural decisions.
 - [0009-music-video-smart-redirect](docs/adr/0009-music-video-smart-redirect.md)
 - [0010-central-logo-positioning-strategy](docs/adr/0010-central-logo-positioning-strategy.md)
 - [0011-infrastructure-deployment-stability](docs/adr/0011-infrastructure-deployment-stability.md)
+- [0012-adapter-pattern-and-clean-architecture](docs/adr/0012-adapter-pattern-and-clean-architecture.md)

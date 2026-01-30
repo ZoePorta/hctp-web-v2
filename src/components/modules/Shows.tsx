@@ -1,6 +1,9 @@
-import dates from "@/data/dates.json";
+import { JsonTourAdapter } from "@/data/adapters/JsonTourAdapter";
 
-export const Shows = () => {
+export const Shows = async () => {
+  const adapter = new JsonTourAdapter();
+  const dates = await adapter.getUpcomingDates();
+
   return (
     <section id="tour" className="w-full py-24">
       <div className="container mx-auto px-4 max-w-5xl">

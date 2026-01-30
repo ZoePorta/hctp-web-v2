@@ -6,7 +6,7 @@ import { Shows } from "@/components/modules/Shows";
 export const metadata: Metadata = {
   title: "Here Comes The Pain | Official Site",
   description:
-    "Enter the Obsidian Lounge. Experience the visceral weight of Groove Metal. The official digital headquarters of Here Comes The Pain.",
+    "Enter the Obsidian Lounge. Experience the visceral weight of Groove Core. The official digital headquarters of Here Comes The Pain.",
 };
 
 /**

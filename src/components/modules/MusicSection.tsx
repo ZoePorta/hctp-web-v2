@@ -1,8 +1,15 @@
-import musicData from "@/data/music.json";
+import { JsonMusicAdapter } from "@/data/adapters/JsonMusicAdapter";
 import Image from "next/image";
 
-export function MusicSection() {
-  const { videoSrc, coverImageSrc, title, description } = musicData;
+export async function MusicSection() {
+  const adapter = new JsonMusicAdapter();
+  const data = await adapter.getLatestVideo();
+
+  if (!data) {
+    return null;
+  }
+
+  const { videoSrc, coverImageSrc, title, description } = data;
 
   return (
     <section

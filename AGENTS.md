@@ -34,6 +34,15 @@
 - **Core UX:** The "Logo Morph" using Layout Projection (`layoutId`). The logo travels from Hero to Nav.
 - **Components:** Aceternity UI (Canvas Reveal, Lamp Effect).
 
+## Architectural Patterns (Clean Architecture)
+
+- **Strict Separation of Concerns:**
+  - **Domain Layer:** (`src/domain/`) Entities and Repository Interfaces. Pure TypeScript, no framework dependencies.
+  - **Data Layer:** (`src/data/adapters/`) Implementations of Repositories (Adapters) that fetch from JSON, CMS, or APIs.
+  - **UI Layer:** (`src/components/`) Server Components (`async`) that consume Adapters directly.
+- **Server Components:** Prefer `async` Server Components for data fetching to ensure optimal SEO and Performance (LCP). Avoid Client Hooks for initial data load.
+- **Dependency Rule:** Source code dependencies can only point inwards. UI depends on Domain. Data depends on Domain.
+
 ## Development Standards
 
 - **Component Isolation:** UI atoms in `src/components/ui`, layout in `src/components/layout`, complex modules in `src/components/modules`.
