@@ -1,20 +1,29 @@
-# Here Comes The Pain Official Website
+# Here Comes The Pain — Official Website
 
 A high-end, cinematic web experience for a **Groove Core** band. Built with a **"Dark Minimalist / Gentleman's Club"** aesthetic, focusing on performance, visceral animations, and conversion.
 
+**Live site:** [hctp.band](https://hctp.band)
+
 ## 🏛 Architecture & Vision
 
-This project is developed by a Senior Full-Stack Engineer focusing on cutting-edge Frontend patterns. It balances the aggressive energy of **Groove Core** with the sophisticated elegance of a premium lounge.
+Designed and developed by [Zoe Porta](https://zoecodes.me) as a turnkey project for a real client, using AI-assisted development. It balances the aggressive energy of **Groove Core** with the sophisticated elegance of a premium lounge.
 
 ### Tech Stack
 
-- **Framework:** Next.js 15 (App Router) with **React Compiler** enabled.
+- **Framework:** Next.js 16 (App Router) with **React Compiler** enabled.
 - **Language:** TypeScript (Strict).
 - **Styling:** Tailwind CSS.
-- **Animations:** Framer Motion + Aceternity UI components.
-- **CMS:** Sanity.io (Headless) for content management.
-- **E-commerce:** Native integration via Fourthwall API.
+- **Animations:** Framer Motion with custom spring physics.
+- **Media CDN:** Cloudinary.
+- **Hosting & CI/CD:** Netlify.
+- **Analytics:** Google Analytics 4 via `@next/third-parties`, with cookie consent.
 - **Package Manager:** pnpm.
+
+### Evaluated for future phases
+
+- **CMS:** Sanity.io (headless), selected after vendor benchmarking. Not yet integrated.
+- **E-commerce:** Fourthwall (print on demand), selected as provider. Integration pending on the client side.
+- **Tour data:** Bandsintown API. Currently served from a local JSON adapter.
 
 ## 🚀 Phased Development Roadmap
 
@@ -33,7 +42,9 @@ This project is developed by a Senior Full-Stack Engineer focusing on cutting-ed
 ## 💽 Data Structures
 
 - `src/data/socials.json`: Source of Truth for contact/social links.
-- `src/data/dates.json`: Mock API for Tour Dates (Bandsintown integration).
+- `src/data/dates.json`: Mock API for Tour Dates (prepared for a future Bandsintown integration).
+
+Data is accessed through adapters (`JsonMusicAdapter`, `JsonTourAdapter`, `HardcodedHeroAdapter`), so the static sources can later be swapped for a CMS or external API without changing the UI components. See [ADR 0012](docs/adr/0012-adapter-pattern-and-clean-architecture.md).
 
 ### Tour Dates Data Contract
 
@@ -62,7 +73,7 @@ The codebase of this project is licensed under the **MIT License**. Feel free to
 - Photography and Video content.
 - Graphic Illustrations.
 
-Are the **exclusive property of [Band Name]**. No rights are granted for the use, reproduction, or distribution of these assets without explicit written consent from the band. This repository serves as a technical showcase, not a public asset library for the band's IP.
+Are the **exclusive property of Here Comes The Pain**. No rights are granted for the use, reproduction, or distribution of these assets without explicit written consent from the band. This repository serves as a technical showcase, not a public asset library for the band's IP.
 
 ---
 
@@ -86,7 +97,7 @@ This strategy ensures fast global delivery via CDN and keeps the repository size
 
 ## 🏗 Development
 
-1. Clone the repo: `git clone ...`
+1. Clone the repo: `git clone https://github.com/ZoePorta/hctp-web-v2.git`
 2. Install dependencies: `pnpm install`
 3. Run dev server: `pnpm dev`
 
@@ -100,7 +111,7 @@ For a detailed overview of the project status, architecture, and pending tasks, 
 
 ## 🧠 Architecture Decision Records
 
-We use ADRs to document significant architectural decisions.
+ADRs document the significant architectural decisions of the project.
 
 - [0000-tech-stack](docs/adr/0000-tech-stack.md)
 - [0001-logo-morphing-collision](docs/adr/0001-logo-morphing-collision.md)
